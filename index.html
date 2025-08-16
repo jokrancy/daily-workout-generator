@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Daily Workout Generator</title>
+    
+    <!-- PWA Meta Tags -->
+    <meta name="description" content="Generate personalized daily workouts with customizable duration, exercise types, and body parts">
+    <meta name="theme-color" content="#667eea">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="WorkoutGen">
+    <meta name="mobile-web-app-capable" content="yes">
+    
+    <!-- Manifest -->
+    <link rel="manifest" href="manifest.json">
+    
+    <!-- Apple Touch Icons -->
+    <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='45' fill='%23667eea'/%3E%3Ctext x='50' y='60' font-size='40' text-anchor='middle' fill='white'%3E💪%3C/text%3E%3C/svg%3E">
+    
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>💪 Daily Workout Generator</h1>
+            <p>Create personalized workouts tailored to your preferences</p>
+        </header>
+
+        <main>
+            <div class="workout-form">
+                <div class="form-section">
+                    <h3>Workout Duration</h3>
+                    <div class="duration-options">
+                        <label class="radio-option">
+                            <input type="radio" name="duration" value="15" checked>
+                            <span>15 minutes</span>
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="duration" value="30">
+                            <span>30 minutes</span>
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="duration" value="45">
+                            <span>45 minutes</span>
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="duration" value="60">
+                            <span>60 minutes</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h3>Exercise Types</h3>
+                    <div class="checkbox-grid">
+                        <label class="checkbox-option">
+                            <input type="checkbox" name="exerciseType" value="strength" checked>
+                            <span>Strength Training</span>
+                        </label>
+                        <label class="checkbox-option">
+                            <input type="checkbox" name="exerciseType" value="cardio">
+                            <span>Cardio</span>
+                        </label>
+                        <label class="checkbox-option">
+                            <input type="checkbox" name="exerciseType" value="flexibility">
+                            <span>Flexibility</span>
+                        </label>
+                        <label class="checkbox-option">
+                            <input type="checkbox" name="exerciseType" value="bodyweight">
+                            <span>Bodyweight</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h3>Target Body Parts</h3>
+                    <div class="checkbox-grid">
+                        <label class="checkbox-option">
+                            <input type="checkbox" name="bodyPart" value="chest" checked>
+                            <span>Chest</span>
+                        </label>
+                        <label class="checkbox-option">
+                            <input type="checkbox" name="bodyPart" value="back">
+                            <span>Back</span>
+                        </label>
+                        <label class="checkbox-option">
+                            <input type="checkbox" name="bodyPart" value="shoulders">
+                            <span>Shoulders</span>
+                        </label>
+                        <label class="checkbox-option">
+                            <input type="checkbox" name="bodyPart" value="arms">
+                            <span>Arms</span>
+                        </label>
+                        <label class="checkbox-option">
+                            <input type="checkbox" name="bodyPart" value="legs">
+                            <span>Legs</span>
+                        </label>
+                        <label class="checkbox-option">
+                            <input type="checkbox" name="bodyPart" value="core">
+                            <span>Core</span>
+                        </label>
+                        <label class="checkbox-option">
+                            <input type="checkbox" name="bodyPart" value="fullbody">
+                            <span>Full Body</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h3>Fitness Level</h3>
+                    <div class="level-options">
+                        <label class="radio-option">
+                            <input type="radio" name="level" value="beginner" checked>
+                            <span>Beginner</span>
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="level" value="intermediate">
+                            <span>Intermediate</span>
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="level" value="advanced">
+                            <span>Advanced</span>
+                        </label>
+                    </div>
+                </div>
+
+                <button class="generate-btn" onclick="generateWorkout()">
+                    Generate My Workout
+                </button>
+            </div>
+
+            <div class="workout-display" id="workoutDisplay" style="display: none;">
+                <div class="workout-header">
+                    <h2>Your Daily Workout</h2>
+                    <button class="new-workout-btn" onclick="generateNewWorkout()">Generate New Workout</button>
+                </div>
+                <div class="workout-content" id="workoutContent">
+                    <!-- Workout will be displayed here -->
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
